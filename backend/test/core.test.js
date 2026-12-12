@@ -121,3 +121,9 @@ test('cancellation transaction rolls back status if seat restoration fails', () 
   assert.throws(()=>service.cancel(alice,b.id),/forced restoration failure/); assert.equal(service.myBookings(alice)[0].status,'confirmed');
   assert.equal(service.listEvents(alice)[0].seatsAvailable,3);
 });
+test('capacity limit counts confirmed tickets and cancellation cannot exceed it', () => {
+  const e=service.createEvent(admin,sample({seatsAvailable:1000000})); const b=service.book(alice,e.id,{tickets:10});
+  fail(()=>service.addSeats(admin,e.id,{seats:1}),400,'VALIDATION');
+  fail(()=>service.updateEvent(admin,e.id,{seatsAvailable:1000000}),400,'VALIDATION');
+  assert.equal(service.cancel(alice,b.id).status,'cancelled'); assert.equal(service.listEvents(alice)[0].seatsAvailable,1000000);
+});
