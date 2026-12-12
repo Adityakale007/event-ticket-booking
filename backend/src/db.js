@@ -1,12 +1,12 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-
 export function openDatabase(filename) {
-  if (filename === ':memory:') throw new Error('A persistent database file is required');
-  mkdirSync(dirname(filename), {recursive:true});
-  const db = new DatabaseSync(filename);
-  db.exec(`PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;
+    if (filename === ':memory:')
+        throw new Error('A persistent database file is required');
+    mkdirSync(dirname(filename), { recursive: true });
+    const db = new DatabaseSync(filename);
+    db.exec(`PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE,
       password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('user','admin'))
@@ -26,12 +26,18 @@ export function openDatabase(filename) {
     CREATE INDEX IF NOT EXISTS bookings_user ON bookings(user_id, booked_at);
     CREATE INDEX IF NOT EXISTS bookings_event ON bookings(event_id);
   `);
-  return db;
+    return db;
 }
-
 // Acquire a write lock before reading inventory; all operations commit together.
 export function transaction(db, work) {
-  db.exec('BEGIN IMMEDIATE');
-  try { const result = work(); db.exec('COMMIT'); return result; }
-  catch (error) { db.exec('ROLLBACK'); throw error; }
+    db.exec('BEGIN IMMEDIATE');
+    try {
+        const result = work();
+        db.exec('COMMIT');
+        return result;
+    }
+    catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+    }
 }
