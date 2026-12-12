@@ -31,7 +31,7 @@ export default class App extends React.Component {
     catch (error) {
         this.setState({ error: error.message, busy: false });
     } };
-    changeAuth = key => e => this.setState(s => ({ auth: { ...s.auth, [key]: e.target.value } }));
+    changeAuth = key => e => { const value = e.target.value; this.setState(s => ({ auth: { ...s.auth, [key]: value } })); };
     navigate = page => { this.setState({ page, error: '', success: '', modal: null }, this.refresh); };
     refresh = async () => { if (!this.state.session)
         return; const id = ++this.requestId; const page = this.state.page; this.setState({ loading: true, error: '' }); try {
@@ -43,7 +43,7 @@ export default class App extends React.Component {
         if (id === this.requestId && !this.onError(error))
             this.setState({ error: error.message, loading: false });
     } };
-    changeFilter = key => e => this.setState(s => ({ filters: { ...s.filters, [key]: e.target.value } }));
+    changeFilter = key => e => { const value = e.target.value; this.setState(s => ({ filters: { ...s.filters, [key]: value } })); };
     applyFilters = e => { e.preventDefault(); this.setState(s => ({ activeFilters: { ...s.filters }, success: '' }), this.refresh); };
     clearFilters = () => this.setState({ filters: { ...emptyFilters }, activeFilters: { ...emptyFilters }, success: '' }, this.refresh);
     open = (kind, item = null) => this.setState({ modal: { kind, item }, modalError: '', quantity: 1, seatCount: 10, success: '' });

@@ -1,158 +1,158 @@
 Eventory automated test report
-Generated: 2026-12-12T08:41:56.197Z
+Generated: 2026-12-12T08:46:06.467Z
 Node: v22.16.0
 Command: node --experimental-test-coverage --test (backend and frontend tests)
 Exit status: 0
 
 TAP version 13
-# (node:1339) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:2026) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: register normalizes email, cannot self-assign admin and never returns hash
 ok 1 - register normalizes email, cannot self-assign admin and never returns hash
   ---
-  duration_ms: 213.720277
+  duration_ms: 213.705477
   type: 'test'
   ...
 # Subtest: invalid registration and duplicate email rejected
 ok 2 - invalid registration and duplicate email rejected
   ---
-  duration_ms: 146.069573
+  duration_ms: 143.036003
   type: 'test'
   ...
 # Subtest: login checks password, missing user and token tampering
 ok 3 - login checks password, missing user and token tampering
   ---
-  duration_ms: 193.015187
+  duration_ms: 181.153106
   type: 'test'
   ...
 # Subtest: admin only create/update/delete/add seats
 ok 4 - admin only create/update/delete/add seats
   ---
-  duration_ms: 110.325397
+  duration_ms: 110.641608
   type: 'test'
   ...
 # Subtest: unique event code is case insensitive on create and update
 ok 5 - unique event code is case insensitive on create and update
   ---
-  duration_ms: 110.265838
+  duration_ms: 111.199116
   type: 'test'
   ...
 # Subtest: invalid dates, prices and seat counts rejected
 ok 6 - invalid dates, prices and seat counts rejected
   ---
-  duration_ms: 112.68075
+  duration_ms: 109.190219
   type: 'test'
   ...
 # Subtest: list upcoming and filter by all fields, case-insensitive, inclusive boundaries
 ok 7 - list upcoming and filter by all fields, case-insensitive, inclusive boundaries
   ---
-  duration_ms: 111.250773
+  duration_ms: 112.078163
   type: 'test'
   ...
 # Subtest: booking records snapshot price and time, decrements available seats and isolates user bookings
 ok 8 - booking records snapshot price and time, decrements available seats and isolates user bookings
   ---
-  duration_ms: 107.934383
+  duration_ms: 115.423839
   type: 'test'
   ...
 # Subtest: bad ticket counts and overbooking never change inventory or create records
 ok 9 - bad ticket counts and overbooking never change inventory or create records
   ---
-  duration_ms: 106.485637
+  duration_ms: 112.267154
   type: 'test'
   ...
 # Subtest: past or exactly starting events cannot be booked
 ok 10 - past or exactly starting events cannot be booked
   ---
-  duration_ms: 110.460718
+  duration_ms: 110.81083
   type: 'test'
   ...
 # Subtest: owner cancellation restores seats once; other users and admins cannot cancel
 ok 11 - owner cancellation restores seats once; other users and admins cannot cancel
   ---
-  duration_ms: 107.43544
+  duration_ms: 114.490371
   type: 'test'
   ...
 # Subtest: cancel at event start rejected without state change
 ok 12 - cancel at event start rejected without state change
   ---
-  duration_ms: 106.240182
+  duration_ms: 110.234322
   type: 'test'
   ...
 # Subtest: admin can add positive whole seats only
 ok 13 - admin can add positive whole seats only
   ---
-  duration_ms: 106.550594
+  duration_ms: 109.504136
   type: 'test'
   ...
 # Subtest: deleted event disappears but historical booking remains cancellable
 ok 14 - deleted event disappears but historical booking remains cancellable
   ---
-  duration_ms: 108.51133
+  duration_ms: 111.200769
   type: 'test'
   ...
 # Subtest: not found events and bookings return clear 404
 ok 15 - not found events and bookings return clear 404
   ---
-  duration_ms: 105.935919
+  duration_ms: 119.493682
   type: 'test'
   ...
 # Subtest: database persists and independent connection sees committed inventory
 ok 16 - database persists and independent connection sees committed inventory
   ---
-  duration_ms: 107.695216
+  duration_ms: 110.634917
   type: 'test'
   ...
 # Subtest: booking transaction rolls back inventory if booking insert fails
 ok 17 - booking transaction rolls back inventory if booking insert fails
   ---
-  duration_ms: 120.047315
+  duration_ms: 107.601416
   type: 'test'
   ...
 # Subtest: cancellation transaction rolls back status if seat restoration fails
 ok 18 - cancellation transaction rolls back status if seat restoration fails
   ---
-  duration_ms: 110.126832
+  duration_ms: 109.359871
   type: 'test'
   ...
 # Subtest: capacity limit counts confirmed tickets and cancellation cannot exceed it
 ok 19 - capacity limit counts confirmed tickets and cancellation cannot exceed it
   ---
-  duration_ms: 112.237259
+  duration_ms: 108.111345
   type: 'test'
   ...
-# (node:1340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:2027) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: Production Express HTTP contract
 ok 20 - Production Express HTTP contract # SKIP Express not installed; run npm install and npm test
   ---
-  duration_ms: 0.937485
+  duration_ms: 0.8879
   type: 'test'
   ...
-# (node:1346) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:2028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: HTTP contract: auth, filters, admin, parallel booking, cancellation and errors
 ok 21 - HTTP contract: auth, filters, admin, parallel booking, cancellation and errors
   ---
-  duration_ms: 282.914437
+  duration_ms: 295.556659
   type: 'test'
   ...
 # Subtest: search parameters exclude empty values, preserve zero and encode literal punctuation
 ok 22 - search parameters exclude empty values, preserve zero and encode literal punctuation
   ---
-  duration_ms: 1.427052
+  duration_ms: 1.329857
   type: 'test'
   ...
 # Subtest: date conversion and currency formatting
 ok 23 - date conversion and currency formatting
   ---
-  duration_ms: 34.340808
+  duration_ms: 18.431009
   type: 'test'
   ...
 # Subtest: API client serializes JSON, sends Bearer token and exposes server errors
 ok 24 - API client serializes JSON, sends Bearer token and exposes server errors
   ---
-  duration_ms: 29.805565
+  duration_ms: 27.986429
   type: 'test'
   ...
 1..24
@@ -163,7 +163,7 @@ ok 24 - API client serializes JSON, sends Bearer token and exposes server errors
 # cancelled 0
 # skipped 1
 # todo 0
-# duration_ms 2439.931727
+# duration_ms 2415.492003
 # start of coverage report
 # -------------------------------------------------------------------
 # file               | line % | branch % | funcs % | uncovered lines
@@ -175,7 +175,7 @@ ok 24 - API client serializes JSON, sends Bearer token and exposes server errors
 #   event-search.js  | 100.00 |    94.29 |  100.00 | 
 #   routes.js        |  84.62 |    95.83 |  100.00 | 32-37
 #   security.js      |  94.74 |    85.00 |  100.00 | 31-32
-#   services.js      | 100.00 |    93.55 |  100.00 | 
+#   services.js      | 100.00 |    93.65 |  100.00 | 
 #   validation.js    | 100.00 |    86.05 |  100.00 | 
 #  test              |        |          |         | 
 #   core.test.js     | 100.00 |    98.61 |  100.00 | 
@@ -190,6 +190,6 @@ ok 24 - API client serializes JSON, sends Bearer token and exposes server errors
 #  test              |        |          |         | 
 #   api.test.js      | 100.00 |   100.00 |  100.00 | 
 # -------------------------------------------------------------------
-# all files          |  98.03 |    91.64 |   98.13 | 
+# all files          |  98.03 |    91.67 |   98.13 | 
 # -------------------------------------------------------------------
 # end of coverage report

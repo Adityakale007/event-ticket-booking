@@ -81,7 +81,7 @@ export function createServices(db, { secret, clock = Date.now }) {
                 if (event.date_time <= time)
                     reject(409, 'EVENT_STARTED', 'This event has already started.');
                 if (event.seats_available < tickets)
-                    reject(409, 'INSUFFICIENT_SEATS', `Only ${event.seats_available} seats are available.`);
+                    reject(409, 'INSUFFICIENT_SEATS', `Only ${event.seats_available} ${event.seats_available === 1 ? 'seat is' : 'seats are'} available.`);
                 const changed = db.prepare('UPDATE events SET seats_available=seats_available-? WHERE id=? AND seats_available>=?').run(tickets, id, tickets);
                 if (changed.changes !== 1)
                     reject(409, 'INSUFFICIENT_SEATS', 'Not enough seats available.');
