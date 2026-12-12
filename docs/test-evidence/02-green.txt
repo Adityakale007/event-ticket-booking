@@ -1,0 +1,120 @@
+TAP version 13
+# (node:623) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: register normalizes email, cannot self-assign admin and never returns hash
+ok 1 - register normalizes email, cannot self-assign admin and never returns hash
+  ---
+  duration_ms: 202.569895
+  type: 'test'
+  ...
+# Subtest: invalid registration and duplicate email rejected
+ok 2 - invalid registration and duplicate email rejected
+  ---
+  duration_ms: 143.836782
+  type: 'test'
+  ...
+# Subtest: login checks password, missing user and token tampering
+ok 3 - login checks password, missing user and token tampering
+  ---
+  duration_ms: 232.815765
+  type: 'test'
+  ...
+# Subtest: admin only create/update/delete/add seats
+ok 4 - admin only create/update/delete/add seats
+  ---
+  duration_ms: 114.844567
+  type: 'test'
+  ...
+# Subtest: unique event code is case insensitive on create and update
+ok 5 - unique event code is case insensitive on create and update
+  ---
+  duration_ms: 109.889038
+  type: 'test'
+  ...
+# Subtest: invalid dates, prices and seat counts rejected
+ok 6 - invalid dates, prices and seat counts rejected
+  ---
+  duration_ms: 109.339201
+  type: 'test'
+  ...
+# Subtest: list upcoming and filter by all fields, case-insensitive, inclusive boundaries
+ok 7 - list upcoming and filter by all fields, case-insensitive, inclusive boundaries
+  ---
+  duration_ms: 111.585671
+  type: 'test'
+  ...
+# Subtest: booking records snapshot price and time, decrements available seats and isolates user bookings
+ok 8 - booking records snapshot price and time, decrements available seats and isolates user bookings
+  ---
+  duration_ms: 112.980065
+  type: 'test'
+  ...
+# Subtest: bad ticket counts and overbooking never change inventory or create records
+ok 9 - bad ticket counts and overbooking never change inventory or create records
+  ---
+  duration_ms: 109.444647
+  type: 'test'
+  ...
+# Subtest: past or exactly starting events cannot be booked
+ok 10 - past or exactly starting events cannot be booked
+  ---
+  duration_ms: 108.280466
+  type: 'test'
+  ...
+# Subtest: owner cancellation restores seats once; other users and admins cannot cancel
+ok 11 - owner cancellation restores seats once; other users and admins cannot cancel
+  ---
+  duration_ms: 108.119767
+  type: 'test'
+  ...
+# Subtest: cancel at event start rejected without state change
+ok 12 - cancel at event start rejected without state change
+  ---
+  duration_ms: 108.063944
+  type: 'test'
+  ...
+# Subtest: admin can add positive whole seats only
+ok 13 - admin can add positive whole seats only
+  ---
+  duration_ms: 108.385833
+  type: 'test'
+  ...
+# Subtest: deleted event disappears but historical booking remains cancellable
+ok 14 - deleted event disappears but historical booking remains cancellable
+  ---
+  duration_ms: 110.438665
+  type: 'test'
+  ...
+# Subtest: not found events and bookings return clear 404
+ok 15 - not found events and bookings return clear 404
+  ---
+  duration_ms: 108.84845
+  type: 'test'
+  ...
+# Subtest: database persists and independent connection sees committed inventory
+ok 16 - database persists and independent connection sees committed inventory
+  ---
+  duration_ms: 108.350069
+  type: 'test'
+  ...
+# Subtest: booking transaction rolls back inventory if booking insert fails
+ok 17 - booking transaction rolls back inventory if booking insert fails
+  ---
+  duration_ms: 107.112068
+  type: 'test'
+  ...
+# Subtest: cancellation transaction rolls back status if seat restoration fails
+ok 18 - cancellation transaction rolls back status if seat restoration fails
+  ---
+  duration_ms: 108.164273
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2324.754121
