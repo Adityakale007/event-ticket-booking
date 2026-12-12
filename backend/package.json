@@ -1,1 +1,1 @@
-{"name":"backend","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","seed":"node src/seed.js"},"dependencies":{"express":"4.21.2"}}
+{"name":"backend","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","seed":"node src/seed.js"},"dependencies":{"express":"^4.22.3","postcss":"8.5.35","vite":"6.4.6"}}
