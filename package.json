@@ -1,0 +1,20 @@
+{
+  "name": "event-ticket-booking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13.0"},
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "test": "node --test backend/test/*.test.js",
+    "test:core": "node --test backend/test/core.test.js backend/test/http.test.js",
+    "test:coverage": "node --experimental-test-coverage --test backend/test/*.test.js",
+    "test:report": "node scripts/test-report.mjs",
+    "seed": "npm run seed -w backend",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend"
+  }
+}
