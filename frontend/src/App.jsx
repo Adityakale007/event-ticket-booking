@@ -21,7 +21,7 @@ export default class App extends React.Component {
         this.signOut('Your session expired. Please sign in again.');
         return true;
     } return false; };
-    signOut = (error = '') => { this.requestId++; sessionStorage.removeItem('eventory-session'); this.setState({ session: null, page: 'events', events: [], bookings: [], modal: null, busy: false, loading: false, auth: { ...initialAuth }, filters: { ...emptyFilters }, activeFilters: { ...emptyFilters }, error, success: '' }); };
+    signOut = (error = '') => { this.requestId++; sessionStorage.removeItem('eventory-session'); this.setState({ session: null, authMode: 'login', page: 'events', events: [], bookings: [], modal: null, busy: false, loading: false, auth: { ...initialAuth }, filters: { ...emptyFilters }, activeFilters: { ...emptyFilters }, error, success: '' }); };
     authenticate = async (e) => { e.preventDefault(); if (this.state.busy)
         return; this.setState({ busy: true, error: '' }); try {
         const session = await request(`/auth/${this.state.authMode}`, { method: 'POST', body: this.state.auth });
