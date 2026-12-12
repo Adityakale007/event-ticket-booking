@@ -18,6 +18,10 @@ export function createServices(db,{secret,clock=Date.now}) {
   const eventById=id=>{const row=db.prepare('SELECT * FROM events WHERE id=? AND deleted_at IS NULL').get(id);if(!row)reject(404,'EVENT_NOT_FOUND','Event not found.');return row;};
   const bookingById=id=>{const row=db.prepare(`${bookingSelect} WHERE b.id=?`).get(id);if(!row)reject(404,'BOOKING_NOT_FOUND','Booking not found.');return row;};
   const ensureCode=(code,id='')=>{if(db.prepare('SELECT id FROM events WHERE event_code=? AND id<>?').get(code,id))reject(409,'EVENT_CODE_EXISTS','This event code is already in use.');};
+  function checkCapacity(id,available) {
+    const {reserved}=db.prepare("SELECT COALESCE(SUM(tickets),0) AS reserved FROM bookings WHERE event_id=? AND status='confirmed'").get(id);
+    v.integer(available+reserved,'Total event capacity',0);
+  }
   function createUser(body,role) {
     v.object(body); const name=v.text(body.name,'Name'),email=v.email(body.email),password=v.password(body.password);
     const row={id:randomUUID(),name,email,role}; const hash=hashPassword(password);
@@ -53,12 +57,12 @@ export function createServices(db,{secret,clock=Date.now}) {
     },
     updateEvent(user,id,body) {
       adminOnly(user);v.object(body);
-      return transaction(db,()=>{const current=publicEvent(eventById(id));const x=v.eventInput({...current,...body});ensureCode(x.eventCode,id);db.prepare('UPDATE events SET event_code=?,name=?,venue=?,category=?,date_time=?,price_minor=?,seats_available=? WHERE id=?').run(x.eventCode,x.name,x.venue,x.category,x.dateTime,x.ticketPrice,x.seatsAvailable,id);return publicEvent(eventById(id));});
+      return transaction(db,()=>{const current=publicEvent(eventById(id));const x=v.eventInput({...current,...body});ensureCode(x.eventCode,id);checkCapacity(id,x.seatsAvailable);db.prepare('UPDATE events SET event_code=?,name=?,venue=?,category=?,date_time=?,price_minor=?,seats_available=? WHERE id=?').run(x.eventCode,x.name,x.venue,x.category,x.dateTime,x.ticketPrice,x.seatsAvailable,id);return publicEvent(eventById(id));});
     },
     deleteEvent(user,id) {adminOnly(user);return transaction(db,()=>{eventById(id);db.prepare('UPDATE events SET deleted_at=? WHERE id=?').run(iso(),id);return {id,deleted:true};});},
     addSeats(user,id,body) {
       adminOnly(user);v.object(body);const seats=v.integer(body.seats,'Seats');
-      return transaction(db,()=>{const e=eventById(id);v.integer(e.seats_available+seats,'Resulting available seats',0);db.prepare('UPDATE events SET seats_available=seats_available+? WHERE id=?').run(seats,id);return publicEvent(eventById(id));});
+      return transaction(db,()=>{const e=eventById(id);checkCapacity(id,e.seats_available+seats);db.prepare('UPDATE events SET seats_available=seats_available+? WHERE id=?').run(seats,id);return publicEvent(eventById(id));});
     },
     book(user,id,body) {
       signedIn(user);v.object(body);const tickets=v.integer(body.tickets,'Tickets');

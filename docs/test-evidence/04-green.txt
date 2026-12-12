@@ -1,0 +1,138 @@
+
+> event-ticket-booking@1.0.0 test:core
+> node --test backend/test/core.test.js backend/test/http.test.js
+
+TAP version 13
+# (node:751) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: register normalizes email, cannot self-assign admin and never returns hash
+ok 1 - register normalizes email, cannot self-assign admin and never returns hash
+  ---
+  duration_ms: 160.300648
+  type: 'test'
+  ...
+# Subtest: invalid registration and duplicate email rejected
+ok 2 - invalid registration and duplicate email rejected
+  ---
+  duration_ms: 139.198657
+  type: 'test'
+  ...
+# Subtest: login checks password, missing user and token tampering
+ok 3 - login checks password, missing user and token tampering
+  ---
+  duration_ms: 178.820479
+  type: 'test'
+  ...
+# Subtest: admin only create/update/delete/add seats
+ok 4 - admin only create/update/delete/add seats
+  ---
+  duration_ms: 114.135404
+  type: 'test'
+  ...
+# Subtest: unique event code is case insensitive on create and update
+ok 5 - unique event code is case insensitive on create and update
+  ---
+  duration_ms: 107.691421
+  type: 'test'
+  ...
+# Subtest: invalid dates, prices and seat counts rejected
+ok 6 - invalid dates, prices and seat counts rejected
+  ---
+  duration_ms: 104.993249
+  type: 'test'
+  ...
+# Subtest: list upcoming and filter by all fields, case-insensitive, inclusive boundaries
+ok 7 - list upcoming and filter by all fields, case-insensitive, inclusive boundaries
+  ---
+  duration_ms: 108.991836
+  type: 'test'
+  ...
+# Subtest: booking records snapshot price and time, decrements available seats and isolates user bookings
+ok 8 - booking records snapshot price and time, decrements available seats and isolates user bookings
+  ---
+  duration_ms: 107.985889
+  type: 'test'
+  ...
+# Subtest: bad ticket counts and overbooking never change inventory or create records
+ok 9 - bad ticket counts and overbooking never change inventory or create records
+  ---
+  duration_ms: 106.171671
+  type: 'test'
+  ...
+# Subtest: past or exactly starting events cannot be booked
+ok 10 - past or exactly starting events cannot be booked
+  ---
+  duration_ms: 106.468492
+  type: 'test'
+  ...
+# Subtest: owner cancellation restores seats once; other users and admins cannot cancel
+ok 11 - owner cancellation restores seats once; other users and admins cannot cancel
+  ---
+  duration_ms: 106.00276
+  type: 'test'
+  ...
+# Subtest: cancel at event start rejected without state change
+ok 12 - cancel at event start rejected without state change
+  ---
+  duration_ms: 106.377487
+  type: 'test'
+  ...
+# Subtest: admin can add positive whole seats only
+ok 13 - admin can add positive whole seats only
+  ---
+  duration_ms: 104.68475
+  type: 'test'
+  ...
+# Subtest: deleted event disappears but historical booking remains cancellable
+ok 14 - deleted event disappears but historical booking remains cancellable
+  ---
+  duration_ms: 106.021908
+  type: 'test'
+  ...
+# Subtest: not found events and bookings return clear 404
+ok 15 - not found events and bookings return clear 404
+  ---
+  duration_ms: 105.092056
+  type: 'test'
+  ...
+# Subtest: database persists and independent connection sees committed inventory
+ok 16 - database persists and independent connection sees committed inventory
+  ---
+  duration_ms: 107.011339
+  type: 'test'
+  ...
+# Subtest: booking transaction rolls back inventory if booking insert fails
+ok 17 - booking transaction rolls back inventory if booking insert fails
+  ---
+  duration_ms: 106.791072
+  type: 'test'
+  ...
+# Subtest: cancellation transaction rolls back status if seat restoration fails
+ok 18 - cancellation transaction rolls back status if seat restoration fails
+  ---
+  duration_ms: 112.549732
+  type: 'test'
+  ...
+# Subtest: capacity limit counts confirmed tickets and cancellation cannot exceed it
+ok 19 - capacity limit counts confirmed tickets and cancellation cannot exceed it
+  ---
+  duration_ms: 118.09618
+  type: 'test'
+  ...
+# (node:752) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: HTTP contract: auth, filters, admin, parallel booking, cancellation and errors
+ok 20 - HTTP contract: auth, filters, admin, parallel booking, cancellation and errors
+  ---
+  duration_ms: 254.226727
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2278.258777
