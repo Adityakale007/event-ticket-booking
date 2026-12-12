@@ -1,0 +1,7 @@
+Browser smoke test
+2026-12-12T16:20:33.173Z
+Base: http://127.0.0.1:5173
+PASS admin create, edit, add seats
+PASS register, filter, reserve two tickets, total price, view and cancel
+PASS mobile layout, seat restoration and admin delete
+PASS no uncaught browser errors
