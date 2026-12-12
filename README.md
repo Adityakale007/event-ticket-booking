@@ -31,7 +31,7 @@ npm -v
 From the repository root:
 
 ```bash
-npm install
+npm ci
 npm run setup
 npm run seed
 npm run dev
@@ -51,6 +51,8 @@ npm run dev:frontend
 ```
 
 ### Production-style local build
+
+Stop all development servers first to avoid a port 4000 conflict, then run:
 
 ```bash
 npm run build
@@ -72,17 +74,17 @@ The `.env`, databases, dependencies and build output are ignored by Git. Do not 
 
 ## Screenshots
 
-The following screenshots show the actual React UI in the offline preview harness, using real backend service and SQLite data. Because npm access and browser navigation were blocked in the creation environment, these are **not screenshots of the final pinned Vite/Express stack**. See [offline browser report](docs/offline-browser-report.txt). Regenerate final screenshots using the commands below before submission.
+The screenshots below were generated on 12 December 2026 by Playwright against the running local Vite/Express application with persistent SQLite. The local browser smoke run passed all four reported groups of checks. See [browser test report](docs/browser-test-report.txt). The original offline previews and [offline browser report](docs/offline-browser-report.txt) remain as historical development evidence.
 
 | Sign in | Browse events |
 | --- | --- |
-| ![Sign in](docs/screenshots/preview-01-login.png) | ![Dashboard](docs/screenshots/preview-02-dashboard.png) |
+| ![Sign in](docs/screenshots/01-login.png) | ![Dashboard](docs/screenshots/02-dashboard.png) |
 | **Booking dialog** | **My bookings** |
-| ![Book tickets](docs/screenshots/preview-03-booking-dialog.png) | ![My bookings](docs/screenshots/preview-04-my-bookings.png) |
+| ![Book tickets](docs/screenshots/03-booking-dialog.png) | ![My bookings](docs/screenshots/04-my-bookings.png) |
 | **Admin studio** | **Create event** |
-| ![Admin studio](docs/screenshots/preview-05-admin.png) | ![Create event](docs/screenshots/preview-06-create-event.png) |
+| ![Admin studio](docs/screenshots/05-admin.png) | ![Create event](docs/screenshots/06-create-event.png) |
 
-[Mobile dashboard preview](docs/screenshots/preview-07-mobile-dashboard.png)
+[Mobile dashboard](docs/screenshots/07-mobile-dashboard.png)
 
 To create actual local build screenshots (keep `npm run dev` running in the first terminal):
 
@@ -198,7 +200,26 @@ npm run test:report
 
 `npm run test:report` writes `docs/test-report.txt`. The database tests always use isolated temporary on-disk databases, not the demo database. The production Express contract test runs after dependencies are installed. It is skipped with an explicit reason when Express is unavailable; the shared HTTP contract still runs in the dependency-free test adapter.
 
-The creation-environment run recorded **24 tests: 23 passed, 0 failed, 1 skipped**. The skip was the production Express adapter, because npm's registry was unreachable. All service tests and the dependency-free real HTTP contract passed; Node's coverage shows 100% measured lines for `services.js`, but that is not full application coverage (frontend components, production Express adapter, setup/seed and startup are not fully covered by that metric). See [test report](docs/test-report.txt) and [offline browser report](docs/offline-browser-report.txt). Run `npm install`, `npm test`, `npm run build`, and `npm run screenshots` on your own machine to verify the full stack and replace the preliminary report.
+### Local verification — 12 December 2026
+
+| Metric | Result |
+| --- | ---: |
+| Automated tests | 24 passed / 24 total |
+| Failed / skipped | 0 / 0 |
+| Measured aggregate line coverage | 97.54% |
+| Measured aggregate branch coverage | 91.40% |
+| Measured aggregate function coverage | 97.62% |
+| `services.js` line coverage | 100% |
+| Playwright smoke check groups | 4 passed / 4 |
+| Final browser screenshots | 7 |
+| Frontend production build | Successful |
+| npm audit after dependency updates | 0 reported vulnerabilities |
+
+Verified with Node.js 22.16.0 and npm 10.9.2 on macOS. Express, PostCSS and Vite were updated following the local npm audit. The automated suite includes the actual Express HTTP contract. The aggregate coverage includes test and support files and is not a measure of the entire application or React UI.
+
+The local browser smoke test passed admin create/edit/add seats, user registration/filtering/booking/cancellation, mobile layout/seat restoration/admin deletion, and the check for uncaught browser errors. The registration-to-sign-out regression was addressed by resetting `authMode` to `login`. Separate development terminals resolved a port conflict. Production build success is verified; the final manual check of the SPA served by Express on port 4000 should also be performed before submission.
+
+See [automated test report](docs/test-report.txt) and [browser test report](docs/browser-test-report.txt). The original creation-environment run had 23 passes and one skip because Express could not be installed there; this was subsequently resolved locally. The [offline browser report](docs/offline-browser-report.txt) is historical evidence, not the final browser result.
 
 ### Meaningful test cases
 
@@ -212,7 +233,7 @@ The creation-environment run recorded **24 tests: 23 passed, 0 failed, 1 skipped
 
 ### Red → Green → Refactor
 
-The source archive includes the fresh Git repository and actual commits made during this AI-assisted development session. The first commit contains tests before the missing service implementation; the second adds the implementation and a passing run. The next test commit adds a failing capacity invariant and HTTP contract, followed by passing implementations. The refactor extracts filter construction into a dedicated module and keeps the suite green. See `docs/test-evidence/01-red.txt` through `04-green.txt` and `git log --reverse --oneline`. These are real recorded runs, not reconstructed timestamps. The commits were made by the AI-assisted development environment, not by the candidate. Review them and add your own genuine verification and improvement commits. No dependency lockfile was generated offline; `npm install` creates one, and you should commit it after reviewing it.
+The source archive includes the fresh Git repository and actual commits made during this AI-assisted development session. The first commit contains tests before the missing service implementation; the second adds the implementation and a passing run. The next test commit adds a failing capacity invariant and HTTP contract, followed by passing implementations. The refactor extracts filter construction into a dedicated module and keeps the suite green. See `docs/test-evidence/01-red.txt` through `04-green.txt` and `git log --reverse --oneline`. These are real recorded runs, not reconstructed timestamps. The commits were made by the AI-assisted development environment, not by the candidate. Review them and add your own genuine verification and improvement commits. The dependency lockfile was generated during local installation and should be committed together with the reviewed dependency updates.
 
 ## My AI Usage
 
@@ -220,7 +241,9 @@ The source archive includes the fresh Git repository and actual commits made dur
 
 ChatGPT was asked to help construct the complete assessment project, select a technology stack, generate tests before implementation, implement database/authentication/booking logic, build the React interface and create setup and testing instructions. It generated code, used the local test runner, examined failures, refined the capacity invariant, refactored search logic, and captured offline browser previews using available tools. The generation session could not install npm dependencies because registry DNS resolution failed. This limitation is reported explicitly, and an Express contract test plus a local Playwright smoke script are provided for independent verification. All AI-assisted commits include the `Co-authored-by: ChatGPT <AI@users.noreply.github.com>` trailer.
 
-**Candidate reflection (to be completed after your own review and local testing):** Describe what you learned, the code you reviewed or modified, any AI suggestions you rejected, tests you ran and how AI affected your workflow. Do not claim personal verification until it actually occurs. The generated project is a starting point for your own understanding and contribution, not a substitute for them. No other AI tool was used in this generation session; add any additional tool you actually use later.
+**Local follow-up and AI impact:** The candidate ran dependency installation, npm audit remediation, setup, seeding, automated tests, coverage, browser checks and the production build on their Mac. ChatGPT helped interpret the audit and terminal output, diagnose a sign-out state regression and a port conflict, provide the corrected React file, and update this documentation. After applying the fixes and starting the servers separately, the local Playwright script passed all four check groups. AI accelerated implementation and troubleshooting, but its initial output still required local verification and correction.
+
+**Personal reflection (candidate to complete before submission):** Add your own account of what you learned, which code you personally inspected or changed, and what you would do differently. The above is a factual account of the observed workflow, not a claim that the candidate independently authored the generated code. Add any other AI tools or sessions actually used.
 
 **Conversation history:** The original, complete AI chat history must be added to `prompts/` before submission. A README alone does not meet this requirement. Follow [prompts/README.md](prompts/README.md). Include every AI session and use the original format or approved share links, as required by the assessment.
 
